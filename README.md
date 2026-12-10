@@ -24,6 +24,11 @@ To run this application, you need:
 - Bash.
 - Standard command-line utilities, including `awk`, `grep`, `cut`, and `sort`.
 
+## screenshot
+
+![picture showing project working on terminal](<assets/img/Pasted image.png>)
+![commands all functioning properly](<assets/img/Pasted image (2).png>)
+
 ## Installation
 
 Clone the repository:
