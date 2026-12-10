@@ -81,6 +81,8 @@ alphabetcontact(){
     sort -t'|' -k2,2 -f "$file"
 }
 
+# adding search property
+
 search() {
 
     local query="$1"
@@ -108,6 +110,34 @@ search() {
     }' "$file"
 }
 
+# delete property
+deletecontact() {
+
+    local id="$1"
+    local file="$DATA_FILE"
+
+    if [[ -z "$id" || ! "$id" =~ ^[0-9]+$ ]]; then
+        echo "Error: Please provide a valid numeric contact ID." >&2
+        return 1
+    fi
+
+    if ! cut -d '|' -f 1 "$file" | grep -Fxq -- "$id"; then
+        echo "Error: Contact with ID $id not found." >&2
+        return 1
+    fi
+
+    local temp_file="${file}.tmp"
+
+    if awk -F'|' -v id="$id" '$1 != id' "$file" > "$temp_file"; then
+        mv "$temp_file" "$file"
+        echo "Contact with ID $id deleted successfully."
+    else
+        rm -f "$temp_file"
+        echo "Error: Could not delete contact." >&2
+        return 1
+    fi
+
+}
 
 die(){
     echo " there is an error : $*" >&2
@@ -127,6 +157,7 @@ main (){
      add)     addcontact "${@:2}" ;;
     list)     alphabetcontact ;;
   search)     search "${@:2}" ;;
+  delete)     deletecontact "${@:2}" ;;
       "")     
               echo  "error: no command provide" >&2
               helpfxn >&2
