@@ -1,6 +1,7 @@
 #!/bin/bash
 
 DATA_FILE="contacts.txt"
+ID_FILE="contacts.nextid"
 
 # slice 1: definition of the data file format
 
@@ -45,28 +46,48 @@ addcontact(){
     if [[ -n "$email" ]]; then
         local email_format='^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
         if [[ ! "$email" =~ $email_format ]]; then
-            die "Invalid email format: '$email'"
+            echo "Error: Invalid email format: '$email'" >&2
+            return 1
         fi
     fi
 
 
-# get last id
-    local last_id
-    last_id=$(tail -n 1 "$DATA_FILE" | cut -d '|' -f 1)
+# Generate a unique ID
+local id next_id max_next
 
-    if [[ -z "$last_id" ]]; then
-        id=1
-    else
-        id=$((last_id + 1))
-    fi
-    
-    local record="$id|$name|$number|$email"
+# Find the next ID after the highest existing contact ID
+max_next=$(awk -F'|' 'BEGIN {max=0} $1 ~ /^[0-9]+$/ && $1 > max {max=$1} END {print max+1}' "$DATA_FILE")
 
+# Read the saved counter if it exists
+if [[ -s "$ID_FILE" ]]; then
+    read -r next_id < "$ID_FILE"
+else
+    next_id="$max_next"
+fi
 
-# save the record
-    echo "$record" >> "$DATA_FILE"
+# Validate the counter and prevent ID reuse
+if [[ ! "$next_id" =~ ^[0-9]+$ ]] || (( next_id < max_next )); then
+    next_id="$max_next"
+fi
 
-    echo "contact added succesfully"
+id="$next_id"
+
+# Construct the record
+local record="$id|$name|$number|$email"
+
+# Save the record
+if ! printf '%s\n' "$record" >> "$DATA_FILE"; then
+    echo "Error: Could not save contact." >&2
+    return 1
+fi
+
+# Save the next available ID
+if ! printf '%s\n' "$((id + 1))" > "$ID_FILE"; then
+    echo "Error: Could not update ID counter." >&2
+    return 1
+fi
+
+echo "contact added successfully"
 
 }
 
