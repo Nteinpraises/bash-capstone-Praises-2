@@ -28,7 +28,16 @@ addcontact(){
     local name="$1"
     local number="$2"
     local email="${3:-}"
-    local record="1|$name|$number|$email"
+    local last_id=$(tail -n 1 "$DATA_FILE" | cut -d '|' -f 1)
+
+
+   if [[ -z "$last_id" ]]; then
+        id=1
+   else
+        id=$((last_id + 1))
+   fi
+    
+    local record="$id|$name|$number|$email"
 
     echo "$record" >> "$DATA_FILE"
 
