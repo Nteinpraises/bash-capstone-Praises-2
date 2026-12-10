@@ -29,11 +29,20 @@ addcontact(){
     local number="$2"
     local email="${3:-}"
 
-# validatte phone number
+# validate phone number
     if [[ ! "$number" =~ ^[62][0-9]{8}$ ]]; then
         echo "Error: Phone number must contain exactly 9 digits and start with 6 or 2." >&2
         return 1
     fi
+
+# validate email
+    if [[ -n "$email" ]]; then
+        local email_format='^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
+        if [[ ! "$email" =~ $email_format ]]; then
+            die "Invalid email format: '$email'"
+        fi
+    fi
+
 
 # get last id
     local last_id
