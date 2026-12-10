@@ -1,5 +1,7 @@
 #!/bin/bash
 
+DATA_FILE="contacts.txt"
+
 # slice 1: definition of the data file format
 
 helpfxn() {
@@ -19,13 +21,18 @@ EOF
 # section for adding arguments
 
 addcontact(){
+
+    touch "$DATA_FILE"
+
+
     local name="$1"
     local number="$2"
     local email="${3:-}"
+    local record="1|$name|$number|$email"
 
-    echo "Name: $name"
-    echo "Number: $number"
-    echo "email: $email"
+    echo "$record" >> "$DATA_FILE"
+
+    echo "contact added succesfully"
 
 }
 
