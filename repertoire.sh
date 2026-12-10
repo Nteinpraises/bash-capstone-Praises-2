@@ -81,6 +81,33 @@ alphabetcontact(){
     sort -t'|' -k2,2 -f "$file"
 }
 
+search() {
+
+    local query="$1"
+    local file="$DATA_FILE"
+
+    if [[ -z "$query" ]]; then
+        echo "Please provide a word to search." >&2
+        return 1
+    fi
+
+    if [[ ! -s "$file" ]]; then
+        echo "No matching contacts found."
+        return 0
+    fi
+
+    awk -F'|' -v query="$query" \
+    'tolower($2) ~ tolower(query) {
+        print $0
+        found=1
+    }
+    END {
+        if (!found) {
+            print "No matching contacts found."
+        }
+    }' "$file"
+}
+
 
 die(){
     echo " there is an error : $*" >&2
@@ -99,6 +126,7 @@ main (){
     help)     helpfxn ;;
      add)     addcontact "${@:2}" ;;
     list)     alphabetcontact ;;
+  search)     search "${@:2}" ;;
       "")     
               echo  "error: no command provide" >&2
               helpfxn >&2
