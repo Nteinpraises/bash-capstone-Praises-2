@@ -35,6 +35,12 @@ addcontact(){
         return 1
     fi
 
+# check for duplicate numbers
+    if cut -d '|' -f 3 "$DATA_FILE" | grep -Fxq -- "$number"; then
+        echo "Error: This phone number already exists." >&2
+        return 1
+    fi
+
 # validate email
     if [[ -n "$email" ]]; then
         local email_format='^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
