@@ -70,6 +70,17 @@ addcontact(){
 
 }
 
+alphabetcontact(){
+    local file="$DATA_FILE"
+
+    if [[ ! -s "$file" ]]; then
+        echo "No contacts found."
+        return 0
+    fi
+
+    sort -t'|' -k2,2 -f "$file"
+}
+
 
 die(){
     echo " there is an error : $*" >&2
@@ -87,11 +98,12 @@ main (){
     
     help)     helpfxn ;;
      add)     addcontact "${@:2}" ;;
+    list)     alphabetcontact ;;
       "")     
-         echo  "error: no command provide" >&2
-         helpfxn >&2
-         exit 1 
-         ;;
+              echo  "error: no command provide" >&2
+              helpfxn >&2
+              exit 1 
+              ;;
        *)     echo "error: unknown command '$firstarg'" >&2
               helpfxn >&2
               exit 1 ;;
