@@ -1,5 +1,4 @@
 #!/bin/bash
-#!/bin/bash
 
 # slice 1: definition of the data file format
 
@@ -17,6 +16,20 @@ here are the commands:
 EOF
 }
 
+# section for adding arguments
+
+addcontact(){
+    local name="$1"
+    local number="$2"
+    local email="${3:-}"
+
+    echo "Name: $name"
+    echo "Number: $number"
+    echo "email: $email"
+
+}
+
+
 die(){
     echo " there is an error : $*" >&2
     exit 1
@@ -32,6 +45,7 @@ main (){
     case "$firstarg" in
     
     help)     helpfxn ;;
+     add)     addcontact "${@:2}" ;;
       "")     
          echo  "error: no command provide" >&2
          helpfxn >&2
