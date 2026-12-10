@@ -28,17 +28,27 @@ addcontact(){
     local name="$1"
     local number="$2"
     local email="${3:-}"
-    local last_id=$(tail -n 1 "$DATA_FILE" | cut -d '|' -f 1)
 
+# validatte phone number
+    if [[ ! "$number" =~ ^[62][0-9]{8}$ ]]; then
+        echo "Error: Phone number must contain exactly 9 digits and start with 6 or 2." >&2
+        return 1
+    fi
 
-   if [[ -z "$last_id" ]]; then
+# get last id
+    local last_id
+    last_id=$(tail -n 1 "$DATA_FILE" | cut -d '|' -f 1)
+
+    if [[ -z "$last_id" ]]; then
         id=1
-   else
+    else
         id=$((last_id + 1))
-   fi
+    fi
     
     local record="$id|$name|$number|$email"
 
+
+# save the record
     echo "$record" >> "$DATA_FILE"
 
     echo "contact added succesfully"
