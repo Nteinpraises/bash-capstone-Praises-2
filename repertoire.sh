@@ -102,7 +102,7 @@ echo "contact added successfully"
 
 }
 
-alphabetcontact(){
+alphabetcontact() {
     local file="$DATA_FILE"
 
     if [[ ! -s "$file" ]]; then
@@ -110,7 +110,13 @@ alphabetcontact(){
         return 0
     fi
 
-    sort -t'|' -k2,2 -f "$file"
+    printf "%-5s %-25s %-15s %s\n" "ID" "NAME" "PHONE" "EMAIL"
+    printf '%s\n' "-----------------------------------------------------------------------"
+
+    sort -t'|' -k2,2 -f "$file" |
+    while IFS='|' read -r id name phone email || [[ -n "$id" ]]; do
+        printf "%-5s %-25s %-15s %s\n" "$id" "$name" "$phone" "$email"
+    done
 }
 
 # adding search property
