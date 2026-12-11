@@ -1,7 +1,8 @@
 #!/bin/bash
 
-DATA_FILE="contacts.txt"
-ID_FILE="contacts.nextid"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+DATA_FILE="$SCRIPT_DIR/contacts.txt"
+ID_FILE="$SCRIPT_DIR/contacts.nextid" 
 
 # slice 1: definition of the data file format
 
@@ -90,6 +91,10 @@ local record="$id|$name|$number|$email"
 if ! printf '%s\n' "$record" >> "$DATA_FILE"; then
     echo "Error: Could not save contact." >&2
     return 1
+fi
+
+if [[ -s "$DATA_FILE" ]] && [[ -n "$(tail -c 1 "$DATA_FILE")" ]]; then
+    printf '\n' >> "$DATA_FILE"
 fi
 
 # Save the next available ID
