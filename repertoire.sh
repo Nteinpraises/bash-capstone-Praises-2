@@ -116,7 +116,6 @@ alphabetcontact(){
 # adding search property
 
 search() {
-
     local query="$1"
     local file="$DATA_FILE"
 
@@ -131,7 +130,7 @@ search() {
     fi
 
     awk -F'|' -v query="$query" \
-    'tolower($2) ~ tolower(query) {
+    'index(tolower($2), tolower(query)) > 0 {
         print $0
         found=1
     }
