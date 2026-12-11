@@ -30,6 +30,17 @@ addcontact(){
     local number="$2"
     local email="${3:-}"
 
+# Validate contact name
+if [[ -z "$name" ]]; then
+    echo "Error: Contact name cannot be empty." >&2
+    return 1
+fi
+
+if [[ "$name" == *"|"* ]]; then
+    echo "Error: Contact name cannot contain the pipe character (|)." >&2
+    return 1
+fi
+
 # validate phone number
     if [[ ! "$number" =~ ^[62][0-9]{8}$ ]]; then
         echo "Error: Phone number must contain exactly 9 digits and start with 6 or 2." >&2
