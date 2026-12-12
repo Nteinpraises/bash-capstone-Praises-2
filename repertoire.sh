@@ -8,15 +8,16 @@ ID_FILE="$SCRIPT_DIR/contacts.nextid"
 
 helpfxn() {
     cat <<EOF
-how to use: after writing $0 , give a command and an argument
+Repertoire - Terminal Contact Book
 
-here are the commands:
-    add name phone email 
-    list 
-    search a word
-    delete id
-    help
+Usage: $0 COMMAND [ARGUMENTS]
 
+Commands:
+    add NAME PHONE [EMAIL]  Add a new contact
+    list                    List all contacts
+    search WORD             Search contacts by name
+    delete ID               Delete a contact by ID
+    help                    Display this help message
 EOF
 }
 
@@ -205,25 +206,22 @@ deletecontact() {
 
 }
 
-die(){
-    echo " there is an error : $*" >&2
-    exit 1
-}
 
 main (){
     if (( $# < 1 )); then
-    helpfxn >&2
-    exit 1
+        helpfxn >&2
+        exit 1
     fi 
 
     local firstarg="$1"
+
     case "$firstarg" in
     
     help)
-                if (( $# != 1 )); then
-                    echo "Usage: $0 help" >&2
-                    return 1
-                fi
+              if (( $# != 1 )); then
+                  echo "Usage: $0 help" >&2
+                  return 1
+              fi
               helpfxn ;;
     list)     alphabetcontact "${@:2}" ;;
      add)     addcontact "${@:2}" ;;

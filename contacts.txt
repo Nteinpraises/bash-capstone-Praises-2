@@ -1,7 +1,0 @@
-2|John Doe|677123456|john@gmail.com
-4|Peter|677987654|
-5|Peter|677987654|gggj@dnajsu
-6|Peter|277987654|
-8|enn yamal|687987654|abs@gmail.com
-9|enn jejel|687987554|abdddds@gmail.com
-10|John Bell|655111227|
