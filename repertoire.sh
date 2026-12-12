@@ -24,6 +24,11 @@ EOF
 
 addcontact(){
 
+    if (( $# < 2 || $# > 3 )); then
+        echo "Usage: $0 add NAME PHONE [EMAIL]" >&2
+        return 1
+    fi
+
     touch "$DATA_FILE"
 
 
@@ -108,6 +113,13 @@ echo "contact added successfully"
 }
 
 alphabetcontact() {
+
+    if (( $# != 0 )); then
+        echo "Usage: $0 list" >&2
+        return 1
+    fi
+
+
     local file="$DATA_FILE"
 
     if [[ ! -s "$file" ]]; then
@@ -127,6 +139,13 @@ alphabetcontact() {
 # adding search property
 
 search() {
+
+    if (( $# != 1 )); then
+        echo "Usage: $0 search WORD" >&2
+        return 1
+    fi
+
+
     local query="$1"
     local file="$DATA_FILE"
 
@@ -154,6 +173,11 @@ search() {
 
 # delete property
 deletecontact() {
+
+    if (( $# != 1 )); then
+        echo "Usage: $0 delete ID" >&2
+        return 1
+    fi
 
     local id="$1"
     local file="$DATA_FILE"
@@ -195,9 +219,14 @@ main (){
     local firstarg="$1"
     case "$firstarg" in
     
-    help)     helpfxn ;;
+    help)
+                if (( $# != 1 )); then
+                    echo "Usage: $0 help" >&2
+                    return 1
+                fi
+              helpfxn ;;
+    list)     alphabetcontact "${@:2}" ;;
      add)     addcontact "${@:2}" ;;
-    list)     alphabetcontact ;;
   search)     search "${@:2}" ;;
   delete)     deletecontact "${@:2}" ;;
       "")     
